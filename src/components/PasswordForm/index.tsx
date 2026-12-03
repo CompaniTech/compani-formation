@@ -34,7 +34,7 @@ const PasswordForm = ({ onPress, goBack, email = '' }: PasswordFormProps) => {
   const [password, setPassword] =
     useState<{ newPassword: string, confirmedPassword: string }>({ newPassword: '', confirmedPassword: '' });
   const unvalid = {
-    newPassword: password.newPassword.length < 6,
+    newPassword: password.newPassword.length < 8 || password.newPassword.length > 72,
     confirmedPassword: password.confirmedPassword !== password.newPassword,
   };
   const isValid = !(unvalid.newPassword || unvalid.confirmedPassword);
@@ -106,7 +106,7 @@ const PasswordForm = ({ onPress, goBack, email = '' }: PasswordFormProps) => {
         <NiInput caption="Nouveau mot de passe" value={password.newPassword}
           type="password" onChangeText={text => setPasswordField(text, NEW_PASSWORD)}
           validationMessage={unvalid.newPassword && isValidationAttempted
-            ? 'Le mot de passe doit comporter au minimum 6 caractères'
+            ? 'Le mot de passe doit comporter entre 8 et 72 caractères'
             : ''} customStyle={styles.input} />
         <NiInput caption="Confirmer mot de passe" value={password.confirmedPassword}
           type="password" onChangeText={text => setPasswordField(text, CONFIRMED_PASSWORD)}
