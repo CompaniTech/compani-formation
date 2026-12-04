@@ -74,12 +74,11 @@ const signIn = (dispatch: Dispatch<ActionType>) =>
 
       dispatch({ type: SIGNIN, payload: authentication.token });
     } catch (e: any) {
-      dispatch({
-        type: SIGNIN_ERROR,
-        payload: e.response?.status === 401
-          ? 'L\'e-mail et/ou le mot de passe est incorrect.'
-          : 'Impossible de se connecter',
-      });
+      let payload = 'Impossible de se connecter';
+      if (e.response?.status === 401) payload = 'L\'e-mail et/ou le mot de passe est incorrect.';
+      if (e.response?.status === 429) payload = e.response.data.message;
+
+      dispatch({ type: SIGNIN_ERROR, payload });
     }
   };
 

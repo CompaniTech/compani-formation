@@ -33,7 +33,7 @@ const isFieldValid = (field, value) => {
       return !!value[0].countryCode.match(COUNTRY_CODE_REGEX) &&
         (!!value[0].phone.match(PHONE_REGEX) || !value[0].phone);
     case 'password':
-      return value[0].length >= 6;
+      return value[0].length >= 8 && value[0].length <= 72;
     case 'confirmedPassword':
       return value[0] === value[1];
     default:
