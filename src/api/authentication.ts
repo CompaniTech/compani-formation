@@ -16,6 +16,7 @@ import { AuthenticationPayloadType } from '../types/AuthenticationTypes';
 type UpdatePasswordPayloadType = {
   local: { password: string },
   isConfirmed?: boolean,
+  refreshToken?: string,
 }
 
 type PasswordTokenParamsType = {
