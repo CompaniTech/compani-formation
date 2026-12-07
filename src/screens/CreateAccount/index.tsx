@@ -46,6 +46,7 @@ const formatCreationPayload = (formList: CreateAccountDataType[][], email) => {
 
 const CreateAccount = ({ route }: CreateAccountProps) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>('');
   const { email } = route.params;
   const { signIn }: AuthContextType = useContext(AuthContext);
   const [formList, setFormList] = useState<CreateAccountDataType[][]>([
@@ -110,16 +111,21 @@ const CreateAccount = ({ route }: CreateAccountProps) => {
   ]);
 
   const setForm = (data, index) => {
+    setErrorMessage('');
     setFormList(prevFormList => (prevFormList.map((fieldsGroup, i) => (i === index ? data : fieldsGroup))));
   };
 
   const create = async () => {
     try {
       setIsLoading(true);
+      setErrorMessage('');
       await Users.create(formatCreationPayload(formList, email));
       signIn({ email, password: formList[3][0].value, mobileConnectionMode: ACCOUNT_CREATION });
     } catch (e: any) {
       console.error(e);
+      setErrorMessage(e.response?.status === 422
+        ? e.response.data.message
+        : 'Erreur, si le problème persiste, contactez le support technique');
     } finally {
       setIsLoading(false);
     }
@@ -127,7 +133,7 @@ const CreateAccount = ({ route }: CreateAccountProps) => {
 
   const renderScreen = (fields: CreateAccountDataType[], i: number) => (
     <CreateAccountForm isLoading={isLoading} data={fields} setData={setForm} index={i} totalProgress={formList.length}
-      create={create} openUrl={() => Linking.openURL('https://www.compani.fr/cgu-cgv')} />
+      create={create} openUrl={() => Linking.openURL('https://www.compani.fr/cgu-cgv')} errorMessage={errorMessage} />
   );
 
   const Stack = createStackNavigator<RootCreateAccountParamList>();

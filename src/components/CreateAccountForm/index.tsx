@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import NiInput from '../../components/form/Input';
 import PhoneSelect from '../form/PhoneSelect';
 import NiPrimaryButton from '../../components/form/PrimaryButton';
+import NiErrorMessage from '../ErrorMessage';
 import styles from './styles';
 import accountCreationStyles from '../../styles/accountCreation';
 import commonStyles from '../../styles/common';
@@ -24,6 +25,7 @@ interface CreateAccountFormProps {
   setData: (data: any, i: number) => void,
   create: () => void,
   openUrl: () => void,
+  errorMessage?: string,
 }
 const isFieldValid = (field, value) => {
   switch (field) {
@@ -49,6 +51,7 @@ const CreateAccountForm = ({
   setData,
   create,
   openUrl,
+  errorMessage = '',
 }: CreateAccountFormProps) => {
   const navigation = useNavigation();
 
@@ -139,6 +142,7 @@ const CreateAccountForm = ({
               <Text style={styles.modalLink}>{d.openUrl.link}</Text>
             </Text>}
           </TouchableOpacity>)}
+          <NiErrorMessage message={errorMessage} show={!!errorMessage && index === totalProgress - 1} />
           <NiPrimaryButton caption="Valider" onPress={validData} loading={isLoading} />
         </View>
       </ScrollView>

@@ -77,7 +77,9 @@ const PasswordForm = ({ onPress, goBack, email = '' }: PasswordFormProps) => {
       console.error(e);
       dispatchError({
         type: SET_ERROR,
-        payload: 'Erreur, si le problème persiste, contactez le support technique',
+        payload: e.response?.status === 422
+          ? e.response.data.message
+          : 'Erreur, si le problème persiste, contactez le support technique',
       });
     } finally {
       setIsLoading(false);
