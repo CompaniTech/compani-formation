@@ -87,7 +87,8 @@ const signOut = (dispatch: Dispatch<ActionType>) => async (removeExpoToken: bool
   signingOut = true;
 
   try {
-    await Authentication.logOut();
+    const { refreshToken } = await asyncStorage.getRefreshToken();
+    await Authentication.logOut(refreshToken);
   } catch (e) {
     console.error('Logout failed:', e);
   }

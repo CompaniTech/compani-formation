@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { RootStackParamList, RootBottomTabParamList } from '../../../types/NavigationType';
 import PasswordForm from '../../../components/PasswordForm';
 import Authentication from '../../../api/authentication';
+import asyncStorage from '../../../core/helpers/asyncStorage';
 import { EDGES } from '../../../styles/metrics';
 import styles from './styles';
 
@@ -20,7 +21,9 @@ const PasswordEdition = ({ route, navigation }: PasswordEditionProps) => {
   };
 
   const savePassword = async (password: string) => {
-    await Authentication.updatePassword(userId, { local: { password } });
+    // the session of this device is kept, the other ones are removed
+    const { refreshToken } = await asyncStorage.getRefreshToken();
+    await Authentication.updatePassword(userId, { local: { password }, ...(refreshToken && { refreshToken }) });
     goBack();
   };
 
