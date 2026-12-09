@@ -12,6 +12,15 @@ import { ELearningStepType } from '../../types/StepTypes';
 import { CourseType } from '../../types/CourseTypes';
 import { diacriticsMap } from './diacritics';
 
+// size of a text in UTF-8: a character can be more than one byte (TextEncoder is not available everywhere)
+export const getByteLength = (text: string): number => Array.from(text).reduce((total, char) => {
+  const codePoint = char.codePointAt(0) || 0;
+  if (codePoint <= 0x7f) return total + 1;
+  if (codePoint <= 0x7ff) return total + 2;
+  if (codePoint <= 0xffff) return total + 3;
+  return total + 4;
+}, 0);
+
 export const capitalize = (s: string): string => {
   if (typeof s !== 'string') return '';
   return s.charAt(0).toUpperCase() + s.slice(1);
