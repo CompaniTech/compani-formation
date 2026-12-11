@@ -88,7 +88,7 @@ const CreateAccount = ({ route }: CreateAccountProps) => {
       caption: 'Mot de passe',
       value: '',
       isValid: false,
-      errorMessage: 'Le mot de passe doit comporter au minimum 6 caractères',
+      errorMessage: 'Le mot de passe doit comporter au minimum 8 caractères',
       isValidationAttempted: false,
       required: true,
     },

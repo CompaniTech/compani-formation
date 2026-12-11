@@ -17,6 +17,7 @@ import ConfirmationModal from '../ConfirmationModal';
 import NiErrorMessage from '../ErrorMessage';
 import { errorReducer, initialErrorState, RESET_ERROR, SET_ERROR } from '../../reducers/error';
 import { IS_IOS, IS_WEB } from '../../core/data/constants';
+import { getByteLength } from '../../core/helpers/utils';
 
 const NEW_PASSWORD = 'newPassword';
 const CONFIRMED_PASSWORD = 'confirmedPassword';
@@ -33,8 +34,9 @@ const PasswordForm = ({ onPress, goBack, email = '' }: PasswordFormProps) => {
   const [exitConfirmationModal, setExitConfirmationModal] = useState<boolean>(false);
   const [password, setPassword] =
     useState<{ newPassword: string, confirmedPassword: string }>({ newPassword: '', confirmedPassword: '' });
+  const isPasswordTooLong = getByteLength(password.newPassword) > 72;
   const unvalid = {
-    newPassword: password.newPassword.length < 6,
+    newPassword: password.newPassword.length < 8 || isPasswordTooLong,
     confirmedPassword: password.confirmedPassword !== password.newPassword,
   };
   const isValid = !(unvalid.newPassword || unvalid.confirmedPassword);
@@ -106,7 +108,9 @@ const PasswordForm = ({ onPress, goBack, email = '' }: PasswordFormProps) => {
         <NiInput caption="Nouveau mot de passe" value={password.newPassword}
           type="password" onChangeText={text => setPasswordField(text, NEW_PASSWORD)}
           validationMessage={unvalid.newPassword && isValidationAttempted
-            ? 'Le mot de passe doit comporter au minimum 6 caractères'
+            ? (isPasswordTooLong
+              ? 'Le mot de passe est trop long'
+              : 'Le mot de passe doit comporter au minimum 8 caractères')
             : ''} customStyle={styles.input} />
         <NiInput caption="Confirmer mot de passe" value={password.confirmedPassword}
           type="password" onChangeText={text => setPasswordField(text, CONFIRMED_PASSWORD)}

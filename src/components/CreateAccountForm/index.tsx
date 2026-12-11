@@ -11,6 +11,7 @@ import styles from './styles';
 import accountCreationStyles from '../../styles/accountCreation';
 import commonStyles from '../../styles/common';
 import { COUNTRY_CODE_REGEX, IS_IOS, IS_WEB, PHONE_REGEX } from '../../core/data/constants';
+import { getByteLength } from '../../core/helpers/utils';
 import { EDGES, ICON, IS_LARGE_SCREEN, MARGIN } from '../../styles/metrics';
 import FeatherButton from '../icons/FeatherButton';
 import { GREY } from '../../styles/colors';
@@ -33,13 +34,17 @@ const isFieldValid = (field, value) => {
       return !!value[0].countryCode.match(COUNTRY_CODE_REGEX) &&
         (!!value[0].phone.match(PHONE_REGEX) || !value[0].phone);
     case 'password':
-      return value[0].length >= 6;
+      return value[0].length >= 8 && getByteLength(value[0]) <= 72;
     case 'confirmedPassword':
       return value[0] === value[1];
     default:
       return true;
   }
 };
+
+const getErrorMessage = field => (field.field === 'password' && getByteLength(field.value) > 72
+  ? 'Le mot de passe est trop long'
+  : field.errorMessage);
 
 const CreateAccountForm = ({
   index,
@@ -129,7 +134,7 @@ const CreateAccountForm = ({
               validationMessage={!d.isValid && d.isValidationAttempted ? d.errorMessage : ''}/>
             : <NiInput key={`content${i}`} caption={d.caption} value={d.value} type={d.type} optional={!d.required}
               onChangeText={text => onChangeText(text, i)} disabled={isLoading} required={d.required}
-              validationMessage={!d.isValid && d.isValidationAttempted ? d.errorMessage : ''} />
+              validationMessage={!d.isValid && d.isValidationAttempted ? getErrorMessage(d) : ''} />
           }
         </View>)}
         <View style={accountCreationStyles.footer}>
