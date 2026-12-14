@@ -16,6 +16,7 @@ import { AuthenticationPayloadType } from '../types/AuthenticationTypes';
 type UpdatePasswordPayloadType = {
   local: { password: string },
   isConfirmed?: boolean,
+  refreshToken?: string,
 }
 
 type PasswordTokenParamsType = {
@@ -55,9 +56,9 @@ export default {
 
     return refreshToken.data.data;
   },
-  logOut: async (): Promise<void> => {
+  logOut: async (refreshToken?: string | null): Promise<void> => {
     const baseURL = await Environment.getBaseUrl();
-    await axiosNotLogged.post(`${baseURL}/users/logout`);
+    await axiosNotLogged.post(`${baseURL}/users/logout`, refreshToken ? { refreshToken } : undefined);
   },
   passwordToken: async (params: PasswordTokenParamsType, token: string): Promise<PasswordTokenType> => {
     const { email } = params;
